@@ -1,7 +1,7 @@
 # v10 review swarm — seven reviewers over one edition
 
 **Artefact under review:** `CCS_Pension_Rules_2021_v10_REBUILT.pdf` — 188 pages, 487 items
-**Gate at close:** `tools/checks_v10.py` — **PASS, 81/81**
+**Gate at close:** `tools/checks_v10.py` — **PASS, 82/82**
 **Swarm at close:** 42 findings — 0 critical (after fixes), 2 high (both deliberate), 4 medium, 36 low
 
 ```
@@ -60,7 +60,11 @@ never asked:
    which figure or period is correct under Rule 7?" A render-time prefix strip had eaten the rule
    reference and left the title lowercase. **Fixed:** the strip now only fires when what follows
    reads as a title, and 127 headings/garblings were expanded into full questions.
-9. **A detached "Why" block** — explanations split from their item across a page break. **Fixed:**
+9. **Dates wrapped mid-year** — the Key dates table rendered ``31.12.200`` / ``3`` in a 64 pt
+   column. **Fixed:** the column is 80 pt, and the gate now fails if any date breaks across lines.
+   The same page gained a four-step method and a date → items index, because a table that answers
+   nothing is not a page.
+10. **A detached "Why" block** — explanations split from their item across a page break. **Fixed:**
    the explanation block is kept together; the item is not.
 
 ## What the swarm says that I have not fixed, and why
@@ -85,13 +89,13 @@ never asked:
 
 ## The gate grew to meet the swarm
 
-81 checks now, up from 71. The ten new ones lock in this round so that a future build cannot
+82 checks now, up from 71. The ten new ones lock in this round so that a future build cannot
 silently regress:
 
 `data.anchors.computation_matches_rule` · `data.explanations.tail_variety` ·
 `data.stems.starts_capitalised` · `data.stems.punctuation_clean` ·
 `data.cues.negative_stem_cue` · `data.dates.registered` · `pdf.typography.curly_quotes` ·
-`pdf.typography.indian_grouping` · `pdf.contrast.aa` · `pdf.sources.chronological`
+`pdf.typography.indian_grouping` · `pdf.contrast.aa` · `pdf.sources.chronological` · `pdf.dates.not_split`
 
 The Reality Checker's mutation suite is the standing proof that the gate is not decoration: five
 injected faults — a wrong answer, a truncated cue, a dropped key, a duplicated option, a stale DA

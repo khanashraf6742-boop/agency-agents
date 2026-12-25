@@ -523,19 +523,32 @@ def formula_sheet(st: dict) -> list:
 
 
 
-def key_dates(st: dict) -> list:
+def _date_index(records: list, when: str) -> tuple[list[str], list[int]]:
+    """Which items actually quote this date, and in which rules."""
+    hits = []
+    for r in records:
+        blob = " ".join([r.get("stem", ""), r.get("cue", ""),
+                         " ".join(o["text"] for o in r["options"] if isinstance(o, dict)),
+                         " ".join(r.get("steps") or []),
+                         " ".join(r.get("explanations") or [])])
+        if when in blob:
+            hits.append(r)
+    return [f"Q.{r['q']}" for r in hits], sorted({r["rule"] for r in hits})
+
+
+def key_dates(st: dict, records: list) -> list:
     rows = [[Paragraph("<b>Date</b>", st["tbl_b"]), Paragraph("<b>What it decides</b>", st["tbl_b"]),
              Paragraph("<b>Authority</b>", st["tbl_b"])]]
     for when, what, auth in C.KEY_DATES:
         rows.append([Paragraph(f"<b>{when}</b>", st["tbl"]), Paragraph(what, st["tbl"]),
                      Paragraph(auth, st["tbl_s"])])
-    tbl = Table(rows, colWidths=[64, TEXT_W - 64 - 150, 150], repeatRows=1)
+    tbl = Table(rows, colWidths=[80, TEXT_W - 80 - 150, 150], repeatRows=1)
     tbl.setStyle(TableStyle([("LINEBELOW", (0, 0), (-1, -1), 0.3, RULE),
                              ("TOPPADDING", (0, 0), (-1, -1), 4),
                              ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
                              ("VALIGN", (0, 0), (-1, -1), "TOP"),
                              ("BACKGROUND", (0, 0), (-1, 0), BOX)]))
-    return [PageBreak(), Bookmark("sec-Key dates", "Key dates", 0, None),
+    head = [PageBreak(), Bookmark("sec-Key dates", "Key dates", 0, None),
             Paragraph("Key dates", st["h1"]),
             Paragraph("The dates inside the rules that decide whether and how much — kept apart "
                       "from the instrument dates in the sources table", st["h1_sub"]),
@@ -543,7 +556,38 @@ def key_dates(st: dict) -> list:
             Paragraph("Two different things are dated in this book. An instrument date (G.S.R. "
                       "868(E), 20.12.2021) tells you which text applies; a cut-off date "
                       "(31.12.2003) tells you who the text applies to. Confusing the two is the "
-                      "commonest way a pension answer goes wrong.", st["note"])]
+                      "commonest way a pension answer goes wrong.", st["note"]),
+            Paragraph("Dating a question in four steps", st["h2"]),
+            Paragraph("Ask when the event happened, not when the question was set. Fix the "
+                      "instrument in force on that date from the sources table. Fix the cut-off "
+                      "the applicable rule uses — the six dates above are the ones this book "
+                      "turns on. Then fix the quantum, which is a parameter and not a rule: the "
+                      "gratuity ceiling and the dearness-relief rate change the arithmetic while "
+                      "the rule stays where it was.", st["body"]),
+            Paragraph("State the authority and the date together. An answer that gives a figure "
+                      "without both is a guess that happens to be right.", st["body"]),
+            Paragraph("Where a date decides an answer", st["h2"])]
+    rows2 = [[Paragraph("<b>Date</b>", st["tbl_b"]), Paragraph("<b>Items that quote it</b>", st["tbl_b"]),
+              Paragraph("<b>Rules</b>", st["tbl_b"])]]
+    for when, what, auth in C.KEY_DATES:
+        qs, rules = _date_index(records, when)
+        shown = ", ".join(qs[:10]) + (f" +{len(qs) - 10}" if len(qs) > 10 else "")
+        rows2.append([Paragraph(f"<b>{when}</b>", st["tbl"]),
+                      Paragraph(shown if qs else "— used as a parameter, not quoted by an item",
+                                st["tbl"] if qs else st["tbl_s"]),
+                      Paragraph(", ".join(f"R.{r}" for r in rules[:6]) + ("…" if len(rules) > 6 else "")
+                                if rules else "—", st["tbl_s"])])
+    tbl2 = Table(rows2, colWidths=[80, TEXT_W - 80 - 92, 92], repeatRows=1)
+    tbl2.setStyle(TableStyle([("LINEBELOW", (0, 0), (-1, -1), 0.3, RULE),
+                              ("TOPPADDING", (0, 0), (-1, -1), 3),
+                              ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+                              ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                              ("BACKGROUND", (0, 0), (-1, 0), BOX)]))
+    return head + [tbl2, Spacer(1, 6),
+            Paragraph("A date with no items against it is not a gap: it is a number the edition "
+                      "uses rather than a fact it asks about. Every date above is registered in "
+                      "the build, and the gate fails if prose dates an item without one.",
+                      st["note"])]
 
 
 def rule_index(st: dict, page_map: dict, meta: dict) -> list:
@@ -739,7 +783,7 @@ def build_story(meta: dict, st: dict, page_map: dict) -> list:
             for rec in items:
                 story += item_block(st, rec)
     story += formula_sheet(st)
-    story += key_dates(st)
+    story += key_dates(st, meta["records"])
     story += rule_index(st, page_map, meta)
     story += abbreviations(st)
     story += erratum(st, meta)

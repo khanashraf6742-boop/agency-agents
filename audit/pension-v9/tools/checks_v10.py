@@ -676,6 +676,16 @@ def load_errata() -> list[dict]:
 ERRATA: list[dict] = []
 
 
+def checks_pagination(pages_text: list[str]) -> None:
+    """A date must never wrap mid-year ("31.12.200" + "3" on the next line)."""
+    hits = []
+    for i, txt in enumerate(pages_text, 1):
+        for m in re.finditer(r"\d{1,2}\.\d{1,2}\.\d{3}[ \t]*\n[ \t]*\d(?!\d)", txt):
+            hits.append(f"p{i}: {m.group(0)!r}")
+    check("pdf.dates.not_split", not hits,
+          "; ".join(hits[:4]) if hits else "no date wraps mid-year")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--items", default="out/pension-v10.items.json")
@@ -706,6 +716,7 @@ def main() -> int:
     checks_copy(items, clean_text, quote_pages)
     checks_pdf(args.pdf, items, build)
     checks_swarm(items, clean_text, pages)
+    checks_pagination(texts)
 
     total = len(PASSES) + len(FAILURES)
     print("\n" + "=" * 66)
