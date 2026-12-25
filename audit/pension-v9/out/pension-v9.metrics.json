@@ -1,0 +1,796 @@
+{
+ "file": {
+  "name": "CCS_Pension_Rules_2021_v9_Gold_Master_Landscape.pdf",
+  "sha256": "ccc8de498c4190ddef005c7708d6bc14a276a6920f91a4dc95ed27067d66fce4",
+  "bytes": 411527,
+  "pages": 94,
+  "page_size_pt": [
+   841.89,
+   595.28
+  ],
+  "pdf_format": "PDF 1.4",
+  "producer": "ReportLab PDF Library - www.reportlab.com",
+  "title": "(anonymous)",
+  "author": "(anonymous)",
+  "subject": "(unspecified)",
+  "outlines": 0,
+  "page_labels": [],
+  "links": 0,
+  "annots": 0,
+  "embedded_files": 0,
+  "struct_tree": false,
+  "marked": false,
+  "lang": [
+   "null",
+   "null"
+  ],
+  "fonts": [
+   "Helvetica",
+   "Helvetica-Bold",
+   "Helvetica-Oblique"
+  ],
+  "fonts_embedded": []
+ },
+ "typography": {
+  "chars_by_size": {
+   "6.4": 192170,
+   "6.2": 139754,
+   "7.0": 113592,
+   "7.4": 49825,
+   "6.1": 9203,
+   "6.8": 8473,
+   "6.6": 2392,
+   "7.2": 315,
+   "6.5": 207,
+   "8.4": 148,
+   "9.2": 58,
+   "17.5": 51,
+   "14.0": 36
+  },
+  "body_size_pt": 6.4,
+  "min_size_pt": 6.1,
+  "median_line_pitch_pt": 8.2,
+  "leading_ratio": 1.28
+ },
+ "layout": {
+  "margin_left_mm": 10.0,
+  "margin_right_mm": 10.0,
+  "margin_top_mm": 5.4,
+  "margin_bottom_mm": 5.6,
+  "notes_panel_mm": [
+   62.1,
+   187.0
+  ],
+  "notes_panel_share_of_width_pct": 22.4,
+  "median_item_height_pt": 87.5,
+  "chars_per_page": 5545
+ },
+ "corpus": {
+  "items": 490,
+  "forms": {
+   "MCQ": 339,
+   "MSQ": 151
+  },
+  "difficulty": {
+   "Med": 283,
+   "Hard": 207
+  },
+  "per_rule": {
+   "1": 3,
+   "2": 13,
+   "3": 9,
+   "4": 3,
+   "5": 8,
+   "6": 7,
+   "7": 10,
+   "8": 25,
+   "9": 5,
+   "10": 3,
+   "11": 3,
+   "12": 8,
+   "13": 4,
+   "14": 4,
+   "15": 3,
+   "16": 3,
+   "17": 2,
+   "18": 3,
+   "19": 3,
+   "20": 38,
+   "21": 3,
+   "22": 3,
+   "23": 3,
+   "24": 3,
+   "25": 3,
+   "26": 3,
+   "27": 3,
+   "28": 3,
+   "29": 3,
+   "30": 3,
+   "31": 20,
+   "32": 3,
+   "33": 3,
+   "34": 3,
+   "35": 3,
+   "36": 3,
+   "37": 29,
+   "38": 3,
+   "39": 3,
+   "40": 5,
+   "41": 4,
+   "42": 3,
+   "43": 3,
+   "44": 27,
+   "45": 39,
+   "46": 2,
+   "47": 2,
+   "48": 2,
+   "49": 2,
+   "50": 17,
+   "51": 5,
+   "52": 2,
+   "53": 4,
+   "54": 3,
+   "55": 3,
+   "56": 4,
+   "57": 3,
+   "58": 3,
+   "59": 3,
+   "60": 5,
+   "61": 4,
+   "62": 8,
+   "63": 3,
+   "64": 3,
+   "65": 3,
+   "66": 3,
+   "67": 3,
+   "68": 3,
+   "69": 3,
+   "70": 3,
+   "71": 3,
+   "72": 3,
+   "73": 3,
+   "74": 3,
+   "75": 3,
+   "76": 3,
+   "77": 3,
+   "78": 4,
+   "79": 3,
+   "80": 2,
+   "81": 3,
+   "82": 4,
+   "83": 7,
+   "84": 4,
+   "85": 4,
+   "86": 2,
+   "87": 2
+  },
+  "rules_covered": 87,
+  "median_items_per_rule": 3,
+  "thin_rules_le2": [
+   17,
+   46,
+   47,
+   48,
+   49,
+   52,
+   80,
+   86,
+   87
+  ],
+  "duplicate_ids": {
+   "CCS-R1-05": 2,
+   "CCS-R2-13": 2,
+   "CCS-R8-10": 2,
+   "CCS-R7-09": 2,
+   "CCS-R44-17": 2,
+   "CCS-R45-12": 2,
+   "CCS-R45-13": 2,
+   "CCS-R45-14": 2,
+   "CCS-R60-06": 2,
+   "CCS-R84-06": 2,
+   "CCS-R85-06": 2
+  },
+  "unique_cues": 155,
+  "duplicate_cue_instances": 335,
+  "top_repeated_cues": [
+   {
+    "count": 38,
+    "cue": "(Rule 20): Ex-servicemen re-employed in civil posts on/before 31.12.2003 could opt to either retain military p"
+   },
+   {
+    "count": 36,
+    "cue": "(Rule 45): Retirement Gratuity (after 5 years' QS, or 4 years 9 months with rounding) is 1/4th of Emoluments ("
+   },
+   {
+    "count": 26,
+    "cue": "(Rule 37): Covers en-masse transfer of staff when a Government Department is converted into a PSU (e.g., BSNL/"
+   },
+   {
+    "count": 25,
+    "cue": "(Rule 44): After 10 years of qualifying service (9 years 9 months rounds up to 10 years!), Pension is 50% of E"
+   },
+   {
+    "count": 20,
+    "cue": "(Rule 8): Governs withholding/withdrawal of pension or gratuity for grave misconduct or negligence during serv"
+   }
+  ],
+  "truncated_cues": 264,
+  "truncated_pct": 54,
+  "option_lines": 1960,
+  "stock_option_lines": 1418,
+  "stock_share_pct": 72,
+  "items_with_3plus_stock_lines": 376,
+  "items_with_3plus_stock_pct": 77,
+  "mcq_key_distribution": {
+   "a": 85,
+   "c": 85,
+   "d": 84,
+   "b": 85
+  },
+  "mcq_key_chi_square": 0.0,
+  "max_identical_mcq_key_run": 2,
+  "msq_single_key": 36,
+  "msq_single_key_ids": [
+   "CCS-R2-14",
+   "CCS-R2-17",
+   "CCS-R3-12",
+   "CCS-R6-09",
+   "CCS-R7-10",
+   "CCS-R8-27",
+   "CCS-R8-30",
+   "CCS-R5-11",
+   "CCS-R6-12",
+   "CCS-R8-31",
+   "CCS-R12-10",
+   "CCS-R19-05",
+   "CCS-R26-05",
+   "CCS-R16-04",
+   "CCS-R20-08",
+   "CCS-R23-04",
+   "CCS-R29-04",
+   "CCS-R12-11",
+   "CCS-R14-06",
+   "CCS-R37-13",
+   "CCS-R40-07",
+   "CCS-R35-07",
+   "CCS-R42-07",
+   "CCS-R57-05",
+   "CCS-R62-09",
+   "CCS-R64-05",
+   "CCS-R55-04",
+   "CCS-R66-04",
+   "CCS-R69-04",
+   "CCS-R56-06",
+   "CCS-R61-06",
+   "CCS-R75-04",
+   "CCS-R72-04",
+   "CCS-R77-03",
+   "CCS-R85-05",
+   "CCS-R81-06"
+  ],
+  "mush_stem_items": 61,
+  "mush_stem_ids": [
+   "CCS-R2-01",
+   "CCS-R2-04",
+   "CCS-R3-01",
+   "CCS-R3-02",
+   "CCS-R4-01",
+   "CCS-R5-01",
+   "CCS-R5-02",
+   "CCS-R6-01",
+   "CCS-R7-02",
+   "CCS-R8-05",
+   "CCS-R8-06",
+   "CCS-R9-01",
+   "CCS-R10-02",
+   "CCS-R12-01",
+   "CCS-R14-01",
+   "CCS-R19-01",
+   "CCS-R24-01",
+   "CCS-R16-01",
+   "CCS-R20-05",
+   "CCS-R21-01",
+   "CCS-R22-01",
+   "CCS-R30-01",
+   "CCS-R13-02",
+   "CCS-R26-02",
+   "CCS-R20-39",
+   "CCS-R20-47",
+   "CCS-R20-54",
+   "CCS-R31-01",
+   "CCS-R31-04",
+   "CCS-R31-07",
+   "CCS-R31-10",
+   "CCS-R33-01",
+   "CCS-R43-01",
+   "CCS-R41-01",
+   "CCS-R36-01",
+   "CCS-R38-01",
+   "CCS-R42-01",
+   "CCS-R37-04",
+   "CCS-R48-01",
+   "CCS-R47-01",
+   "CCS-R46-01",
+   "CCS-R50-01",
+   "CCS-R57-01",
+   "CCS-R61-01",
+   "CCS-R62-01",
+   "CCS-R62-02",
+   "CCS-R63-01",
+   "CCS-R65-01",
+   "CCS-R58-01",
+   "CCS-R66-01",
+   "CCS-R67-01",
+   "CCS-R68-01",
+   "CCS-R69-01",
+   "CCS-R60-02",
+   "CCS-R70-02",
+   "CCS-R73-01",
+   "CCS-R80-01",
+   "CCS-R74-01",
+   "CCS-R76-01",
+   "CCS-R79-01",
+   "CCS-R83-01"
+  ],
+  "calc_items": 75,
+  "calc_off_by_one": 20,
+  "calc_rounding_down_ids": [
+   "CCS-R45-03",
+   "CCS-R45-07",
+   "CCS-R45-13",
+   "CCS-R45-17",
+   "CCS-R45-19",
+   "CCS-R45-23",
+   "CCS-R45-27",
+   "CCS-R45-29",
+   "CCS-R45-33",
+   "CCS-R45-39"
+  ],
+  "da_rate_used": "53%",
+  "da_rate_mentions": 68
+ },
+ "chapters": {
+  "printed_count": 10,
+  "printed_claimed_total": 490,
+  "printed": [
+   {
+    "page": 2,
+    "numeral": "I",
+    "name": "Preliminary",
+    "claimed": 28,
+    "rules": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "sections_present": 4
+   },
+   {
+    "page": 6,
+    "numeral": "II",
+    "name": "General Conditions",
+    "claimed": 58,
+    "rules": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "sections_present": 6
+   },
+   {
+    "page": 16,
+    "numeral": "III",
+    "name": "Qualifying Service",
+    "claimed": 102,
+    "rules": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     37
+    ],
+    "sections_present": 21
+   },
+   {
+    "page": 33,
+    "numeral": "IV",
+    "name": "Emoluments",
+    "claimed": 23,
+    "rules": [
+     31,
+     32
+    ],
+    "sections_present": 2
+   },
+   {
+    "page": 38,
+    "numeral": "V",
+    "name": "Classes of Pensions",
+    "claimed": 59,
+    "rules": [
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42,
+     43
+    ],
+    "sections_present": 11
+   },
+   {
+    "page": 49,
+    "numeral": "VI",
+    "name": "Amount of Pension",
+    "claimed": 27,
+    "rules": [
+     44
+    ],
+    "sections_present": 1
+   },
+   {
+    "page": 56,
+    "numeral": "VII",
+    "name": "Gratuity",
+    "claimed": 47,
+    "rules": [
+     45,
+     46,
+     47,
+     48,
+     49
+    ],
+    "sections_present": 5
+   },
+   {
+    "page": 67,
+    "numeral": "VIII",
+    "name": "Family Pension",
+    "claimed": 26,
+    "rules": [
+     20,
+     50,
+     51,
+     52
+    ],
+    "sections_present": 4
+   },
+   {
+    "page": 72,
+    "numeral": "IX",
+    "name": "Determination & Auth",
+    "claimed": 64,
+    "rules": [
+     53,
+     54,
+     55,
+     56,
+     57,
+     58,
+     59,
+     60,
+     61,
+     62,
+     63,
+     64,
+     65,
+     66,
+     67,
+     68,
+     69,
+     70
+    ],
+    "sections_present": 18
+   },
+   {
+    "page": 83,
+    "numeral": "X",
+    "name": "Family Pension Process",
+    "claimed": 56,
+    "rules": [
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78,
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86,
+     87
+    ],
+    "sections_present": 17
+   }
+  ],
+  "official_count": 14,
+  "official": [
+   {
+    "numeral": "I",
+    "name": "Preliminary",
+    "rules": "1-4"
+   },
+   {
+    "numeral": "II",
+    "name": "General conditions",
+    "rules": "5-10"
+   },
+   {
+    "numeral": "III",
+    "name": "Qualifying service",
+    "rules": "11-30"
+   },
+   {
+    "numeral": "IV",
+    "name": "Emoluments and average emoluments",
+    "rules": "31-32"
+   },
+   {
+    "numeral": "V",
+    "name": "Classes of pension",
+    "rules": "33-41"
+   },
+   {
+    "numeral": "VI",
+    "name": "Premature and voluntary retirement",
+    "rules": "42-43"
+   },
+   {
+    "numeral": "VII",
+    "name": "Amount of pension, gratuity, nominations",
+    "rules": "44-49"
+   },
+   {
+    "numeral": "VIII",
+    "name": "Family pension, missing employees and pensioners",
+    "rules": "50-51"
+   },
+   {
+    "numeral": "IX",
+    "name": "Dearness relief",
+    "rules": "52-52"
+   },
+   {
+    "numeral": "X",
+    "name": "Processing and authorisation, recovery of dues",
+    "rules": "53-70"
+   },
+   {
+    "numeral": "XI",
+    "name": "Family pension and gratuity on death in service",
+    "rules": "71-78"
+   },
+   {
+    "numeral": "XII",
+    "name": "Family pension and residuary gratuity on death of pensioner",
+    "rules": "79-80"
+   },
+   {
+    "numeral": "XIII",
+    "name": "Payment of pension",
+    "rules": "81-84"
+   },
+   {
+    "numeral": "XIV",
+    "name": "Interpretation, relaxation, repeal and saving",
+    "rules": "85-87"
+   }
+  ],
+  "official_to_printed": {
+   "I Preliminary": [
+    "I:Preliminary"
+   ],
+   "II General conditions": [
+    "II:General Conditions"
+   ],
+   "III Qualifying service": [
+    "III:Qualifying Service",
+    "VIII:Family Pension"
+   ],
+   "IV Emoluments and average emoluments": [
+    "IV:Emoluments"
+   ],
+   "V Classes of pension": [
+    "III:Qualifying Service",
+    "V:Classes of Pensions"
+   ],
+   "VI Premature and voluntary retirement": [
+    "V:Classes of Pensions"
+   ],
+   "VII Amount of pension, gratuity, nominations": [
+    "VI:Amount of Pension",
+    "VII:Gratuity"
+   ],
+   "VIII Family pension, missing employees and pensioners": [
+    "VIII:Family Pension"
+   ],
+   "IX Dearness relief": [
+    "VIII:Family Pension"
+   ],
+   "X Processing and authorisation, recovery of dues": [
+    "IX:Determination & Auth"
+   ],
+   "XI Family pension and gratuity on death in service": [
+    "X:Family Pension Process"
+   ],
+   "XII Family pension and residuary gratuity on death of pensioner": [
+    "X:Family Pension Process"
+   ],
+   "XIII Payment of pension": [
+    "X:Family Pension Process"
+   ],
+   "XIV Interpretation, relaxation, repeal and saving": [
+    "X:Family Pension Process"
+   ]
+  },
+  "printed_to_official": {
+   "I:Preliminary": [
+    "I Preliminary"
+   ],
+   "II:General Conditions": [
+    "II General conditions"
+   ],
+   "III:Qualifying Service": [
+    "III Qualifying service",
+    "V Classes of pension"
+   ],
+   "IV:Emoluments": [
+    "IV Emoluments and average emoluments"
+   ],
+   "V:Classes of Pensions": [
+    "V Classes of pension",
+    "VI Premature and voluntary retirement"
+   ],
+   "VI:Amount of Pension": [
+    "VII Amount of pension, gratuity, nominations"
+   ],
+   "VII:Gratuity": [
+    "VII Amount of pension, gratuity, nominations"
+   ],
+   "VIII:Family Pension": [
+    "III Qualifying service",
+    "IX Dearness relief",
+    "VIII Family pension, missing employees and pensioners"
+   ],
+   "IX:Determination & Auth": [
+    "X Processing and authorisation, recovery of dues"
+   ],
+   "X:Family Pension Process": [
+    "XI Family pension and gratuity on death in service",
+    "XII Family pension and residuary gratuity on death of pensioner",
+    "XIII Payment of pension",
+    "XIV Interpretation, relaxation, repeal and saving"
+   ]
+  },
+  "official_chapters_split_across_sections": [
+   "III Qualifying service",
+   "V Classes of pension",
+   "VII Amount of pension, gratuity, nominations"
+  ],
+  "sections_holding_multiple_official_chapters": [
+   "III:Qualifying Service",
+   "V:Classes of Pensions",
+   "VIII:Family Pension",
+   "X:Family Pension Process"
+  ],
+  "rule_pages": {
+   "1": 2,
+   "2": 2,
+   "3": 2,
+   "4": 3,
+   "5": 7,
+   "6": 7,
+   "7": 7,
+   "8": 8,
+   "9": 9,
+   "10": 9,
+   "11": 17,
+   "12": 17,
+   "13": 17,
+   "14": 17,
+   "15": 18,
+   "16": 18,
+   "17": 19,
+   "18": 19,
+   "19": 18,
+   "20": 17,
+   "21": 19,
+   "22": 19,
+   "23": 19,
+   "24": 18,
+   "25": 18,
+   "26": 18,
+   "27": 20,
+   "28": 20,
+   "29": 20,
+   "30": 20,
+   "31": 34,
+   "32": 34,
+   "33": 38,
+   "34": 40,
+   "35": 40,
+   "36": 40,
+   "37": 32,
+   "38": 40,
+   "39": 39,
+   "40": 39,
+   "41": 39,
+   "42": 40,
+   "43": 39,
+   "44": 49,
+   "45": 56,
+   "46": 65,
+   "47": 65,
+   "48": 65,
+   "49": 65,
+   "50": 67,
+   "51": 67,
+   "52": 68,
+   "53": 72,
+   "54": 74,
+   "55": 74,
+   "56": 72,
+   "57": 72,
+   "58": 74,
+   "59": 74,
+   "60": 73,
+   "61": 73,
+   "62": 73,
+   "63": 73,
+   "64": 73,
+   "65": 74,
+   "66": 74,
+   "67": 75,
+   "68": 75,
+   "69": 75,
+   "70": 75,
+   "71": 83,
+   "72": 84,
+   "73": 83,
+   "74": 84,
+   "75": 83,
+   "76": 84,
+   "77": 84,
+   "78": 84,
+   "79": 85,
+   "80": 84,
+   "81": 87,
+   "82": 87,
+   "83": 88,
+   "84": 87,
+   "85": 87,
+   "86": 89,
+   "87": 90
+  }
+ }
+}
