@@ -156,6 +156,17 @@ def family_of(stem: str) -> str:
     return "PEN"
 
 
+
+FAMILY_ANCHOR = {
+    "AVG": (32, ""),
+    "SVC": (44, "(2)"),
+    "RET": (45, "(1)(a)"),
+    "DEATH": (45, "(1)(b)"),
+    "ADDL": (44, "(6)"),
+    "FP": (50, ""),
+    "PEN": (44, "(1)"),
+}
+
 def regenerate_calc(stem: str, self_id: str, da: float) -> dict:
     fam = family_of(stem)
     return _GENERATORS[fam](stem, random.Random(f"{self_id}-v10"), da)
@@ -430,12 +441,27 @@ NUMERIC = re.compile(r"Rs\.|\d{1,2}\.\d{1,2}\.\d{4}|\d+\s*(?:days?|months?|years
 WORDS = {1: "one", 2: "two", 3: "three", 4: "four"}
 
 
+GARBLED = re.compile(
+    r"(reflects|holds for|dealing with|applies to|regulated by)\s*:.*"
+    r"(reflects|holds for|dealing with|applies to|FALSE|which statement|which rule|"
+    r"one option|\(drafting/faq\))", re.I)
+
+
+def is_garbled(stem: str) -> bool:
+    """A template glued to a topic fragment that is itself a question."""
+    return bool(GARBLED.search(stem)) or stem.count("?") > 1
+
+
 def is_mush(stem: str) -> bool:
     return any(re.search(p, stem) for p in MUSH)
 
 
 def negative_stem(stem: str) -> bool:
     return bool(re.search(r"\bFALSE\b|\bNOT\b|violates|\bexcept\b", stem))
+
+
+def _numeric_count(options: list[str]) -> int:
+    return sum(1 for o in options if re.search(r"Rs\.|\d+\s*(?:days?|months?|years?|%)", o))
 
 
 def stem_for(rule: int, sub: str, options: list[str], negative: bool,
@@ -446,9 +472,9 @@ def stem_for(rule: int, sub: str, options: list[str], negative: bool,
     if keys >= 2:
         return (f"{ref} — {title}: select the {WORDS[keys]} ({keys}) propositions that are "
                 f"correct under {ref}.")
-    if NUMERIC.search(" ".join(options)):
+    if _numeric_count(options) >= 3:
         q = f"which figure or period is correct under {ref}?"
-    elif any(w in joined for w in AUTHORITY_WORDS):
+    elif sum(1 for o in options if any(w in o.lower() for w in AUTHORITY_WORDS)) >= 2:
         q = f"which authority or office is contemplated by {ref}?"
     elif re.search(r"Rule \d|G\.S\.R\.|Art\.", " ".join(options)):
         q = f"which citation or cross-reference is correct under {ref}?"
@@ -487,8 +513,19 @@ SANITISE = [
     (re.compile(r"(?i)service gratuity under Rule 45(\(1\))?(\([a-z]\))?",
                 ), "service gratuity under Rule 44(2)"),
     (re.compile(r"(?i)\bSMPs\b"), "six-monthly periods"),
+    (re.compile(r"Rs\.\s*(\d[\d,]*\d)"), None),   # reformatted by _regroup below
     (re.compile(r"\bSMP\b"), "six-monthly period"),
 ]
+
+
+def _regroup(text: str) -> str:
+    """Re-set every rupee figure in Indian digit grouping."""
+    def fix(m):
+        digits = m.group(1).replace(",", "")
+        if not digits.isdigit():
+            return m.group(0)
+        return "Rs. " + inr(int(digits))
+    return re.sub(r"Rs\.\s*(\d[\d,]*\d)", fix, text)
 
 
 def sanitise(text: str) -> str:
@@ -496,11 +533,24 @@ def sanitise(text: str) -> str:
 
     Options rebuilt from v9 explanations can still quote the 53% rate, the
     twenty-lakh ceiling or the old office-memorandum file number; the figures
-    are the build's, so they are corrected rather than printed as history.
+    are the build's, so they are corrected rather than printed as history. Every
+    rupee figure is then re-set in Indian grouping.
     """
     for pattern, replacement in SANITISE:
+        if replacement is None:
+            continue
         text = pattern.sub(replacement, text)
-    return text
+    return _regroup(text)
+
+
+
+def typography(text: str) -> str:
+    """Set quotes the way a typesetter would: ‘…’ for quotations, ’ for apostrophes."""
+    t = text
+    t = re.sub(r"'([^']{1,160})'", lambda m: "\u2018" + m.group(1) + "\u2019", t)
+    t = t.replace("'", "\u2019")
+    t = re.sub(r'"([^"]{1,200})"', lambda m: "\u201c" + m.group(1) + "\u201d", t)
+    return t
 
 
 def make_cue(text: str, rule: int, sub: str, limit: int = 150) -> str:
@@ -665,7 +715,8 @@ def rebuild_ruleid(rec: dict, rng: random.Random) -> None:
 def build(items_in: list[dict]) -> tuple[list[dict], dict]:
     log = {"duplicate_ids": [], "reanchored": [], "regenerated_calc": [],
            "rewritten_stems": [], "msq_count_fixed": [], "relabelled_msq": [],
-           "rebuilt_items": [], "repaired_options": [], "stems_expanded": []}
+           "rebuilt_items": [], "repaired_options": [], "stems_expanded": [],
+           "anchored": []}
     seen: Counter = Counter()
     records: list[dict] = []
 
@@ -710,6 +761,14 @@ def build(items_in: list[dict]) -> tuple[list[dict], dict]:
             rec["steps"] = gen["steps"]
             rec["cue_text"] = gen["cue"]
             rec["sub"] = gen["sub"]
+            # the arithmetic decides the anchor: a service-gratuity computation is
+            # a Rule 44(2) item whatever v9 filed it under
+            want_rule, want_sub = FAMILY_ANCHOR[family_of(it["stem"])]
+            if rec["rule"] != want_rule:
+                log["anchored"].append((rid, rec["rule"], want_rule))
+                rec["rule"] = want_rule
+                rec["chapter"] = next(n for n, _nm, a, b in C.CHAPTERS if a <= want_rule <= b)
+            rec["sub"] = want_sub
             rec["form"] = "MCQ"
             log["regenerated_calc"].append(rid)
         else:
@@ -804,7 +863,7 @@ def build(items_in: list[dict]) -> tuple[list[dict], dict]:
                 if not m:
                     break
                 pay = int(m.group(1).replace(",", "")) + nudge
-                nudged = stem.replace(m.group(1), f"{pay:,}")
+                nudged = stem.replace(m.group(1), inr(pay))
                 gen = regenerate_calc(nudged, rec["id"] + f"-n{nudge}", C.BUILD["da_rate"])
                 cand = [{"text": rs(v) if not isinstance(v, str) else v, "role": "",
                          "why": w} for v, w in gen["opts"]]
@@ -838,9 +897,20 @@ def build(items_in: list[dict]) -> tuple[list[dict], dict]:
     used: set[str] = set()
     for rec in records:
         first_key = next(o for o in rec["options"] if o["role"] == "Correct")
-        cue = make_cue(rec.get("cue_text") or first_key["text"], rec["rule"], rec["sub"])
+        if negative_stem(rec["stem"]) and not rec.get("cue_text"):
+            # the keyed option here is the FALSE statement, so the cue states the
+            # rule's own position instead of quoting it
+            card = C.RULES[rec["rule"]][1]
+            source = re.split(r"(?<=\.)\s", card)[0]
+        else:
+            source = first_key["text"]
+        cue = make_cue(rec.get("cue_text") or source, rec["rule"], rec["sub"])
         if cue in used:
-            cue = make_cue(f"{C.RULES[rec['rule']][0]}: {first_key['text']}", rec["rule"], rec["sub"])
+            # vary the source, but never by quoting an option that states the
+            # opposite of the rule
+            alt = (f"{C.RULES[rec['rule']][0]}: {source}"
+                   if negative_stem(rec["stem"]) else f"{C.RULES[rec['rule']][0]}: {first_key['text']}")
+            cue = make_cue(alt, rec["rule"], rec["sub"])
         if cue in used:  # identical key text in two items: point to the question
             cue = cue[:-1] + f" (see Q.{rec['q']})."
         used.add(cue)
@@ -848,18 +918,18 @@ def build(items_in: list[dict]) -> tuple[list[dict], dict]:
         rec["explanations"] = _explanations(rec)
 
     for rec in records:
-        if len(rec["stem"]) < 60:
+        if len(rec["stem"]) < 60 or is_garbled(rec["stem"]):
             rec["stem"] = stem_for(rec["rule"], rec["sub"], [o["text"] for o in rec["options"]],
                                    negative_stem(rec["stem"]), len(rec["key_idx"]))
             log.setdefault("stems_expanded", []).append(rec["id"])
         rec["stem"] = _tidy_stem(rec["stem"], rec["rule"])
     for rec in records:
-        rec["stem"] = sanitise(rec["stem"])
-        rec["cue"] = sanitise(rec["cue"])
+        rec["stem"] = typography(sanitise(rec["stem"]))
+        rec["cue"] = typography(sanitise(rec["cue"]))
         rec["steps"] = [sanitise(x) for x in rec["steps"]]
-        rec["explanations"] = [sanitise(x) for x in rec["explanations"]]
+        rec["explanations"] = [typography(sanitise(x)) for x in rec["explanations"]]
         for o in rec["options"]:
-            o["text"] = sanitise(o["text"])
+            o["text"] = typography(sanitise(o["text"]))
             o["why"] = sanitise(o["why"])
 
     stats = {
@@ -904,10 +974,49 @@ def _rationale_for(rec: dict, letter: str) -> str:
     return ""
 
 
+IDIOMS = {
+    "timeline": ["moves the cut-off", "puts the wrong year on it",
+                 "confuses the trigger with the deadline", "reads the date backwards"],
+    "authority": ["names an office the rule does not empower",
+                  "hands the decision to the wrong authority",
+                  "assumes a discretion that is not there",
+                  "mislocates the competence"],
+    "quantum": ["uses the other rate", "applies the wrong multiple",
+                "under-counts the periods", "carries the wrong ceiling"],
+    "cross-rule": ["imports a provision from another chapter",
+                   "borrows a rule that is not this one", "cross-wires two regimes"],
+    "definition": ["widens the defined term", "reads the definition too narrowly",
+                   "misses an exclusion inside the definition"],
+    "conditions": ["drops a condition precedent", "reads the proviso as the rule",
+                   "treats a discretion as a duty"],
+    "default": ["misstates the position", "takes the wrong view of it",
+                "asserts what the rule does not say"],
+}
+CORRECT_TAILS = ["That is the position under {ref}.",
+                 "{ref} says exactly this.",
+                 "The rule is to that effect under {ref}.",
+                 "{ref}: this is the operative proposition.",
+                 "That is what {ref} provides."]
+
+
+def _trap_key(why: str) -> str:
+    w = (why or "").lower()
+    for key in ("timeline", "authority", "quantum", "cross-rule", "definition", "conditions"):
+        if key in w:
+            return key
+    return "default"
+
+
 def _explanations(rec: dict) -> list[str]:
+    """One explanation per option, in the item's final letter order.
+
+    The phrasing rotates by trap class and by item, so that a reader meeting the
+    same defect twice does not meet the same sentence twice.
+    """
     neg = negative_stem(rec["stem"])
     title = C.RULES[rec["rule"]][0].lower()
     ref = anchor(rec["rule"], rec["sub"])
+    seed = sum(ord(c) for c in rec["id"])
     out = []
     for i, o in enumerate(rec["options"]):
         letter = LETTERS[i]
@@ -916,25 +1025,31 @@ def _explanations(rec: dict) -> list[str]:
             if o["role"] == "Correct":
                 out.append(f"({letter}) Correct — {txt}. The situation is exactly what this rule governs.")
             else:
-                other = re.match(r"Rule (\d+) — (.+)", txt)
                 out.append(f"({letter}) Wrong — {txt} deals with a different subject, so it cannot "
                            f"answer a question on {ref}.")
         elif rec["kind"] == "Calculation":
             if o["role"] == "Correct":
-                out.append(f"({letter}) Correct — {txt}, because it is {o['why']}.")
+                tail = ["because it is {w}", "— the figure that follows from {w}",
+                        "as {w} requires"][seed % 3]
+                out.append(f"({letter}) Correct — {txt}, " + tail.format(w=o["why"]) + ".")
             else:
-                out.append(f"({letter}) Wrong — {txt} is {o['why']}.")
+                tail = ["results from {w}", "is what you get if you take {w}",
+                        "comes from {w}"][(seed + i) % 3]
+                out.append(f"({letter}) Wrong — {txt} " + tail.format(w=o["why"]) + ".")
         elif o["role"] == "Correct":
             if neg:
-                out.append(f"({letter}) Correct — '{txt}' is the statement that is FALSE under {ref}: "
+                out.append(f"({letter}) Correct — ‘{txt}’ is the statement that is FALSE: "
                            f"the {title} position is the opposite.")
             else:
-                out.append(f"({letter}) Correct — '{txt}' is the {title} position under {ref}.")
+                out.append(f"({letter}) Correct — ‘{txt}’. "
+                           + CORRECT_TAILS[(seed + i) % len(CORRECT_TAILS)].format(ref=ref))
         else:
             if neg:
-                out.append(f"({letter}) True statement — '{txt}' is consistent with {ref}.")
+                out.append(f"({letter}) True statement — ‘{txt}’ is consistent with {ref}.")
             else:
-                out.append(f"({letter}) Wrong — '{txt}' fails as a {o['why']} under {ref}.")
+                idioms = IDIOMS[_trap_key(o.get("why", ""))]
+                idiom = idioms[(seed + i) % len(idioms)]
+                out.append(f"({letter}) Wrong — ‘{txt}’. It {idiom}; {ref} does not provide for it.")
     return out
 
 

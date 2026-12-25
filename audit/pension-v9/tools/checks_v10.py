@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import re
 import sys
 from collections import Counter, defaultdict
@@ -523,6 +524,143 @@ def checks_pdf(path: str, items: list[dict], build: dict) -> None:
           "colophon states the conformance position")
 
 
+
+
+# --------------------------------------------------------------------------- #
+# checks added after the review swarm
+# --------------------------------------------------------------------------- #
+
+def checks_swarm(items: list[dict], pages_text: str, doc) -> None:
+    import re as _re
+
+    # 1. calculations anchored to the rule that computes them
+    expect = {"service gratuity": 44, "retirement gratuity": 45, "death gratuity": 45,
+              "average emoluments": 32, "additional pension": 44, "family pension": 50}
+    wrong_anchor = []
+    for i in items:
+        if i["kind"] != "Calculation":
+            continue
+        low = i["stem"].lower()
+        for needle, rule in expect.items():
+            if needle in low and i["rule"] != rule:
+                wrong_anchor.append((i["id"], needle, i["rule"], rule))
+    check("data.anchors.computation_matches_rule", not wrong_anchor,
+          f"{len(wrong_anchor)} misanchored: {wrong_anchor[:3]}")
+
+    # 2. explanation rhythm: not every line may end with 'under Rule N.'
+    tails = sum(1 for i in items for ln in i["explanations"]
+                if _re.search(r"under Rule \d+(\(\d+\))?[^.]*\.$", ln))
+    total = sum(len(i["explanations"]) for i in items)
+    check("data.explanations.tail_variety", tails / total < 0.55,
+          f"{tails / total:.0%} of lines end with the same citation pattern")
+
+    # 3. typographic quotes
+    straight = pages_text.count("'")
+    curly = pages_text.count("\u2019")
+    check("pdf.typography.curly_quotes", straight < 0.05 * max(1, straight + curly),
+          f"{straight} straight ticks against {curly} curly")
+
+    # 4. Indian digit grouping
+    from v10.transform import inr as _inr
+    bad_group = []
+    for m in _re.finditer(r"Rs\.\s*(\d[\d,]*\d)", pages_text):
+        raw = m.group(1)
+        if raw.replace(",", "").isdigit() and _inr(int(raw.replace(",", ""))) != raw:
+            bad_group.append(m.group(0))
+    check("pdf.typography.indian_grouping", not bad_group,
+          f"{len(bad_group)} western-grouped figures: {sorted(set(bad_group))[:4]}")
+
+    # 5. contrast, sampled from the rendered page
+    def lum(rgb):
+        def ch(c):
+            c = c / 255
+            return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+        r, g, b = rgb
+        return 0.2126 * ch(r) + 0.7152 * ch(g) + 0.0722 * ch(b)
+
+    low = []
+    for pno in range(1, doc.page_count + 1, 6):
+        page = doc[pno - 1]
+        pix = page.get_pixmap(dpi=72, colorspace="rgb")
+        w, h = pix.width, pix.height
+        for block in page.get_text("dict")["blocks"]:
+            for line in block.get("lines", []):
+                for span in line["spans"]:
+                    if not span["text"].strip():
+                        continue
+                    x0, y0, x1, y1 = span["bbox"]
+                    px, py = int(x0 - 3), int((y0 + y1) / 2)
+                    if not (0 <= px < w and 0 <= py < h):
+                        continue
+                    idx = (py * w + px) * 3
+                    bg = (pix.samples[idx], pix.samples[idx + 1], pix.samples[idx + 2])
+                    c = span["color"]
+                    fg = ((c >> 16) & 255, (c >> 8) & 255, c & 255)
+                    a, b = lum(fg), lum(bg)
+                    if (max(a, b) + 0.05) / (min(a, b) + 0.05) < 4.5:
+                        low.append((pno, span["text"][:30]))
+    check("pdf.contrast.aa", len(low) < 5, f"{len(low)} spans below 4.5:1, e.g. {low[:3]}")
+
+    # 6. every date in the prose is registered
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(
+        os.path.abspath(__file__)))))
+    from v10 import content as C
+    known = {f"{int(m.group(1)):02d}.{int(m.group(2)):02d}.{m.group(3)}"
+             for _n, ref, stamp in C.SOURCES
+             for m in _re.finditer(r"(\d{1,2})\.(\d{1,2})\.(\d{4})", ref + " " + stamp)}
+    known |= {d for d, _w, _a in C.KEY_DATES}
+    prose = []
+    for i in items:
+        prose += [i["stem"], i["cue"], i["steps"] and " ".join(i["steps"]) or ""]
+        prose += [_re.sub(r"\u2018[^\u2019]*\u2019", "", x) for x in i["explanations"]]
+    stray = sorted({f"{int(m.group(1)):02d}.{int(m.group(2)):02d}.{m.group(3)}"
+                    for chunk in prose
+                    for m in _re.finditer(r"(\d{1,2})\.(\d{1,2})\.(\d{4})", chunk)}
+                   - known)
+    check("data.dates.registered", not stray, f"{len(stray)} unregistered dates: {stray[:5]}")
+
+    # 7. stems must read as sentences and must not double their punctuation
+    bad_start = [i["id"] for i in items if not i["stem"][:1].isupper()]
+    check("data.stems.starts_capitalised", not bad_start,
+          f"{len(bad_start)} stems begin mid-sentence: {bad_start[:4]}")
+
+    doubled = [i["id"] for i in items if _re.search(r"::|\":|\":\s|\s:;", i["stem"])]
+    check("data.stems.punctuation_clean", not doubled,
+          f"{len(doubled)} stems with doubled punctuation: {doubled[:4]}")
+
+    # 8. a negative-stem cue must state the rule, not quote the false option
+    wrong_cue = []
+    for i in items:
+        if not _re.search(r"\bFALSE\b|\bNOT\b|violates", i["stem"]) or i.get("cue_text"):
+            continue
+        keyed = next(o["text"] for k, o in enumerate(i["options"]) if k in i["key_idx"])
+        if keyed[:40] in i["cue"]:
+            wrong_cue.append(i["id"])
+    check("data.cues.negative_stem_cue", not wrong_cue,
+          f"{len(wrong_cue)} negative-stem cues repeat the false statement: {wrong_cue[:4]}")
+
+    # 9. the sources table is in date order on the page
+    # read the date column itself (right-hand band), not the prose in the other cells
+    seen = []
+    for pno in range(doc.page_count):
+        page = doc[pno]
+        if "Sources, with dates" not in page.get_text() or "Instrument" not in page.get_text():
+            continue
+        w = page.rect.width
+        hits = [x for x in page.get_text("words")
+                if _re.fullmatch(r"\d{2}\.\d{2}\.\d{4}", x[4]) and x[0] > 0.70 * w]
+        for x in sorted(hits, key=lambda t: t[1]):
+            seen.append(f"{x[4][6:10]}-{x[4][3:5]}-{x[4][0:2]}")
+        break
+    check("pdf.sources.chronological", seen == sorted(seen),
+          f"{len(seen)} rows in the date column; order "
+          f"{'holds' if seen == sorted(seen) else 'broken'}")
+
+
+def doc_text_pages(doc):
+    return [p.get_text() for p in doc]
+
+
 # --------------------------------------------------------------------------- #
 # main
 # --------------------------------------------------------------------------- #
@@ -567,6 +705,7 @@ def main() -> int:
     clean_text = "\n".join(t for pno, t in enumerate(texts) if pno not in quote_idx)
     checks_copy(items, clean_text, quote_pages)
     checks_pdf(args.pdf, items, build)
+    checks_swarm(items, clean_text, pages)
 
     total = len(PASSES) + len(FAILURES)
     print("\n" + "=" * 66)

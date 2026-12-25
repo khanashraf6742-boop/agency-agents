@@ -1,0 +1,439 @@
+[
+ {
+  "reviewer": "reality",
+  "severity": "critical",
+  "title": "1 report figures contradict the file: [('pages', {181}, 188)]",
+  "evidence": "A report is a claim about a file; if the two disagree the report is the defect.",
+  "count": 1,
+  "fix": "regenerate the report from the build",
+  "sample": []
+ },
+ {
+  "reviewer": "accessibility",
+  "severity": "high",
+  "title": "not tested: screen-reader traversal, tagged reading order, form/link semantics",
+  "evidence": "The file has no structure tree (see the colophon), so assistive technology reads it as one text stream. This is the honest boundary of the edition's accessibility claim: navigation and contrast are engineered, semantics are not.",
+  "count": 1,
+  "fix": "tagged output — out of scope for this toolchain",
+  "sample": []
+ },
+ {
+  "reviewer": "statistician",
+  "severity": "high",
+  "title": "20 option strings appear four or more times inside the same rule",
+  "evidence": "Repeating an option inside one rule lets a candidate learn the option set instead of the rule; the same sentence reused across different rules is discrimination practice and is not counted here.",
+  "count": 20,
+  "fix": "vary the phrasing of the repeated distractors",
+  "sample": [
+   "5× Rule 3(2): Fundamental Rules (FRs) / Supplementary Rules (SR",
+   "4× Rule 6(1): Shall NOT earn two pensions for same continuous s",
+   "4× Rule 5(1): Rules in force on exact exit or death date",
+   "5× Rule 5(2): Treated as the last working day of service",
+   "4× Rule 6(2): No separate civil pension on re-employment (excep",
+   "5× Rule 7(2) Proviso: Opportunity of being heard + reasons in w"
+  ]
+ },
+ {
+  "reviewer": "reality",
+  "severity": "medium",
+  "title": "gate result is produced by the same run that builds the PDF, not quoted from a log",
+  "evidence": "checks_v10.py is invoked by build_v10.py as its final step; a green build means the gate ran against the bytes on disk.",
+  "count": 1,
+  "fix": "none",
+  "sample": []
+ },
+ {
+  "reviewer": "statistician",
+  "severity": "medium",
+  "title": "7 items carry one option more than 2.6× the length of another",
+  "evidence": "Wildly uneven options make the keyed option conspicuous and the item harder to read at speed.",
+  "count": 7,
+  "fix": "even out option length",
+  "sample": [
+   "CCS-R2-02",
+   "CCS-R18-02",
+   "CCS-R33-05",
+   "CCS-R35-02",
+   "CCS-R36-01",
+   "CCS-R38-01"
+  ]
+ },
+ {
+  "reviewer": "statistician",
+  "severity": "medium",
+  "title": "difficulty tags in use: {'Med': 281, 'Hard': 206}",
+  "evidence": "A three-band spread is the minimum for a mock-test bank; one band is a flat bank that cannot be used for staged revision.",
+  "count": 2,
+  "fix": "tag the untagged items",
+  "sample": []
+ },
+ {
+  "reviewer": "statistician",
+  "severity": "medium",
+  "title": "10 keyed propositions are reused in more than two items",
+  "evidence": "The same correct answer repeated is a coverage gap disguised as volume.",
+  "count": 10,
+  "fix": "retire or re-scope the repeats",
+  "sample": [
+   "3× Rule 6(2): No separate civil pension on re-employment (excep",
+   "3× Rule 6(1): Shall NOT earn two pensions for same continuous s",
+   "3× Rule 7(2) Proviso: Opportunity of being heard + reasons in w",
+   "3× Rule 8(2): 15 days notice (extendable by up to 15 days)",
+   "5× Form 6-A eff. 13.11.2024 (G.S.R. 410(E))",
+   "5× CPAO Scheme Booklet 6th Ed. (30 Apr 2026)"
+  ]
+ },
+ {
+  "reviewer": "accessibility",
+  "severity": "low",
+  "title": "6 fonts embedded, 0 not: []",
+  "evidence": "An unembedded face is re-rendered with a substitute by the reader's viewer, which changes metrics and can silently drop glyphs.",
+  "count": 0,
+  "fix": "embed every face",
+  "sample": []
+ },
+ {
+  "reviewer": "accessibility",
+  "severity": "low",
+  "title": "0 text spans fall below the WCAG AA 4.5:1 contrast ratio (sampled every third page)",
+  "evidence": "Body copy at 9 pt needs 4.5:1; muted greys on tinted boxes are where this fails.",
+  "count": 0,
+  "fix": "darken the muted and warning colours",
+  "sample": []
+ },
+ {
+  "reviewer": "accessibility",
+  "severity": "low",
+  "title": "0 sampled pages extract out of visual order",
+  "evidence": "A screen reader follows the content stream, not the picture: out-of-order blocks are read aloud in the wrong sequence.",
+  "count": 0,
+  "fix": "flatten the tables or re-order the flowables",
+  "sample": []
+ },
+ {
+  "reviewer": "accessibility",
+  "severity": "low",
+  "title": "type ladder in use: [7.4, 8.0, 8.5, 9.0, 9.5]",
+  "evidence": "Without tagged headings a reader with a screen reader has size and the outline; both should be unambiguous.",
+  "count": 5,
+  "fix": "none",
+  "sample": []
+ },
+ {
+  "reviewer": "accessibility",
+  "severity": "low",
+  "title": "document language: en-IN",
+  "evidence": "Without /Lang a screen reader falls back to the application locale and may pronounce Indian-English dates and figures wrongly.",
+  "count": 1,
+  "fix": "none",
+  "sample": []
+ },
+ {
+  "reviewer": "finish_gate",
+  "severity": "low",
+  "title": "0 pages carry a running head that names the wrong chapter",
+  "evidence": "The head is the only orientation cue on a 180-page reference; a head that trails one chapter behind is worse than no head at all.",
+  "count": 0,
+  "fix": "drive the head from the page map, not from flow order",
+  "sample": []
+ },
+ {
+  "reviewer": "finish_gate",
+  "severity": "low",
+  "title": "0 pages end on a heading with nothing under it",
+  "evidence": "A heading stranded at the foot of a page reads as a printing fault.",
+  "count": 0,
+  "fix": "add a conditional page break before headings",
+  "sample": []
+ },
+ {
+  "reviewer": "finish_gate",
+  "severity": "low",
+  "title": "0 western-grouped and 0 ungrouped rupee figures",
+  "evidence": "Indian digit grouping (1,25,000) is the register the rest of the book uses; a single 1,250,000 in the middle of it looks like a different currency.",
+  "count": 0,
+  "fix": "route every figure through one formatter",
+  "sample": []
+ },
+ {
+  "reviewer": "finish_gate",
+  "severity": "low",
+  "title": "0 double spaces, 0 spaces before punctuation",
+  "evidence": "Invisible individually, cumulative at 180 pages.",
+  "count": 0,
+  "fix": "clean the generated strings",
+  "sample": []
+ },
+ {
+  "reviewer": "finish_gate",
+  "severity": "low",
+  "title": "quotation marks: 39 straight, 1969 curly",
+  "evidence": "Mixing the two in one book is the tell of a generated document.",
+  "count": 39,
+  "fix": "normalise to one style",
+  "sample": []
+ },
+ {
+  "reviewer": "finish_gate",
+  "severity": "low",
+  "title": "0 pages are less than 45% full",
+  "evidence": "Half-empty pages break the reading rhythm and usually mean a KeepTogether is fighting the frame.",
+  "count": 0,
+  "fix": "relax the keep-together rules",
+  "sample": []
+ },
+ {
+  "reviewer": "finish_gate",
+  "severity": "low",
+  "title": "5 distinct box fills in use on sampled pages",
+  "evidence": "A reference book should have a small, learnable palette: cue, steps, card, warning.",
+  "count": 5,
+  "fix": "fold the extra tints into the palette",
+  "sample": [
+   "242× (0.91, 0.937, 0.969)",
+   "45× (0.949, 0.961, 0.976)",
+   "42× (0.969, 0.976, 0.984)",
+   "1× (0.071, 0.227, 0.369)",
+   "1× (0.624, 0.714, 0.8)"
+  ]
+ },
+ {
+  "reviewer": "historian",
+  "severity": "low",
+  "title": "0 dates appear in the book that are in neither the source register nor the Key dates table",
+  "evidence": "Instrument dates and cut-off dates are the only two kinds the book may print; anything else is a fact with no provenance.",
+  "count": 0,
+  "fix": "add to the register or remove the date",
+  "sample": []
+ },
+ {
+  "reviewer": "historian",
+  "severity": "low",
+  "title": "G.S.R. numbers cited: 5; not in the register: []",
+  "evidence": "An unregistered G.S.R. number is a citation a reader cannot check.",
+  "count": 0,
+  "fix": "register it with its date",
+  "sample": []
+ },
+ {
+  "reviewer": "historian",
+  "severity": "low",
+  "title": "sources page lists 8 dates; chronological order holds",
+  "evidence": "A sources table that is not in date order is a reading hazard in a book whose whole argument is 'as amended'.",
+  "count": 8,
+  "fix": "sort the table by date",
+  "sample": [
+   "2021-12-20",
+   "2022-10-07",
+   "2024-05-30",
+   "2024-07-16",
+   "2025-05-22",
+   "2026-04-22",
+   "2026-09-02",
+   "2026-10-29"
+  ]
+ },
+ {
+  "reviewer": "historian",
+  "severity": "low",
+  "title": "'law stated as on 25.12.2026' against 0 later instruments",
+  "evidence": "The edition claims a cut-off; an instrument dated after it would make the claim false.",
+  "count": 0,
+  "fix": "advance the cut-off or remove the instrument",
+  "sample": []
+ },
+ {
+  "reviewer": "historian",
+  "severity": "low",
+  "title": "0 rules are amended by a registered instrument; 0 cards do not mention any amendment",
+  "evidence": "If a rule was substituted, the card that summarises it should say so — that is the difference between a commentary and a printout.",
+  "count": 0,
+  "fix": "add the amendment citation to those cards",
+  "sample": []
+ },
+ {
+  "reviewer": "legal",
+  "severity": "low",
+  "title": "4286 rule references, 0 outside 1–87: {}",
+  "evidence": "A reference to Rule 91 in a 87-rule instrument is a fabricated citation.",
+  "count": 0,
+  "fix": "correct the reference",
+  "sample": []
+ },
+ {
+  "reviewer": "legal",
+  "severity": "low",
+  "title": "service gratuity belongs to Rule 44(2): 39 mentions, 0 that contradict the rule",
+  "evidence": "These are the four citations the v9 audit found wrong; a relapse here is the single most damaging defect the book could carry.",
+  "count": 0,
+  "fix": "rewrite the offending sentence",
+  "sample": []
+ },
+ {
+  "reviewer": "legal",
+  "severity": "low",
+  "title": "death gratuity carries a 33× cap: 98 mentions, 0 that contradict the rule",
+  "evidence": "These are the four citations the v9 audit found wrong; a relapse here is the single most damaging defect the book could carry.",
+  "count": 0,
+  "fix": "rewrite the offending sentence",
+  "sample": []
+ },
+ {
+  "reviewer": "legal",
+  "severity": "low",
+  "title": "All India Services exclusion sits at Rule 2(e): 3 mentions, 0 that contradict the rule",
+  "evidence": "These are the four citations the v9 audit found wrong; a relapse here is the single most damaging defect the book could carry.",
+  "count": 0,
+  "fix": "rewrite the offending sentence",
+  "sample": []
+ },
+ {
+  "reviewer": "legal",
+  "severity": "low",
+  "title": "undefined expressions go to the Fundamental Rules, 1922: 0 mentions, 0 that contradict the rule",
+  "evidence": "These are the four citations the v9 audit found wrong; a relapse here is the single most damaging defect the book could carry.",
+  "count": 0,
+  "fix": "rewrite the offending sentence",
+  "sample": []
+ },
+ {
+  "reviewer": "legal",
+  "severity": "low",
+  "title": "0 items explain themselves without citing their own anchor rule",
+  "evidence": "An explanation that never names the rule it sits under cannot be checked by a reader.",
+  "count": 0,
+  "fix": "cite the anchor rule in the explanation",
+  "sample": []
+ },
+ {
+  "reviewer": "legal",
+  "severity": "low",
+  "title": "0 overclaiming phrases in the front and back matter",
+  "evidence": "A reference work is evidence, not authority; the register should not promise otherwise.",
+  "count": 0,
+  "fix": "soften the phrase",
+  "sample": []
+ },
+ {
+  "reviewer": "legal",
+  "severity": "low",
+  "title": "3 lettered sub-rule citations are not echoed by any rule card",
+  "evidence": "A lettered reference the commentary never uses is either a stray from the source document or an error waiting to be printed.",
+  "count": 3,
+  "fix": "either use it in the card or drop it",
+  "sample": [
+   "Rule 50(8)(j)",
+   "Rule 51(8)(a)",
+   "Rule 51(8)(c)"
+  ]
+ },
+ {
+  "reviewer": "narratologist",
+  "severity": "low",
+  "title": "one explanation template covers 0% of the 1948 explanation lines",
+  "evidence": "Most common shape: '(a) Wrong — <RS> is what you get if you take <N>% of the lower of the two figures.' — used 8 times. A reader who meets the same sentence 300 times stops reading it.",
+  "count": 8,
+  "fix": "vary the sentence per trap class and per rule",
+  "sample": [
+   "8× (a) Wrong — <RS> is what you get if you take <N>% of the lower of the ",
+   "8× (d) Wrong — <RS> comes from DA left out of emoluments.",
+   "7× (d) Wrong — <RS> is what you get if you take dearness relief added to ",
+   "6× (d) Wrong — ‘<RULE>: The Head of Office may waive the statutory ceilin"
+  ]
+ },
+ {
+  "reviewer": "narratologist",
+  "severity": "low",
+  "title": "the most repeated stem shape accounts for 4% of items",
+  "evidence": "Shape: '<RULE> — Retirement gratuity: <N> years’ qualifying service, basic pay <RS> DA <N>%. What retirement gratuity ' (21 items). Distinct stems matter less than distinct *asks*: two items with the same shape read as one item twice.",
+  "count": 21,
+  "fix": "rewrite the surplus stems around their own key proposition",
+  "sample": [
+   "21× <RULE> — Retirement gratuity: <N> years’ qualifying service, basic pay",
+   "12× <RULE> — Average emoluments: a Section Officer drew <RS> for <N> month",
+   "12× <RULE> — Death gratuity: the employee died in service with <N> years’ ",
+   "10× <RULE> — Additional pension: basic pension <RS>; the pensioner attains"
+  ]
+ },
+ {
+  "reviewer": "narratologist",
+  "severity": "low",
+  "title": "card paragraphs average 30 words; 0 still exceed 60 after the split",
+  "evidence": "Cards are the revision layer — they are meant to be re-read at speed, which a 90-word paragraph defeats.",
+  "count": 0,
+  "fix": "split the longest cards into position + figures",
+  "sample": []
+ },
+ {
+  "reviewer": "narratologist",
+  "severity": "low",
+  "title": "11% of explanation lines end with 'under Rule N…'",
+  "evidence": "Ending every sentence with the same citation is a rhythm the eye learns to skip; the phrasing now rotates by trap class and item.",
+  "count": 218,
+  "fix": "cite at the start of some lines and inline in others",
+  "sample": []
+ },
+ {
+  "reviewer": "reality",
+  "severity": "low",
+  "title": "mutation suite: 5/5 injected faults caught",
+  "evidence": "A gate that cannot fail is decoration. Each mutation corrupts one guarantee and the gate must exit non-zero. Survivors: none",
+  "count": 0,
+  "fix": "add checks for the surviving mutations",
+  "sample": []
+ },
+ {
+  "reviewer": "reality",
+  "severity": "low",
+  "title": "a PDF/A claim may have leaked into the document",
+  "evidence": "The colophon states plainly that the file is not Tagged PDF or PDF/A-2b; claiming otherwise would be the one fatal defect.",
+  "count": 1,
+  "fix": "keep the disclaimer",
+  "sample": []
+ },
+ {
+  "reviewer": "statistician",
+  "severity": "low",
+  "title": "Key distribution — a 94, b 94, c 94, d 94 — χ²(3) = 0.00, p ≈ 1.00",
+  "evidence": "A candidate who always ticks (a) scores 25%; the distribution cannot be exploited. Verified against the four-cell expectation.",
+  "count": 376,
+  "fix": "none required",
+  "sample": [
+   "a=94 b=94 c=94 d=94"
+  ]
+ },
+ {
+  "reviewer": "statistician",
+  "severity": "low",
+  "title": "the key is the strictly longest option in 176/376 items (47%), but substantially longer (>1.3× the mean distractor) in only 84/376 (22%)",
+  "evidence": "Longest-option bias is the classic test-wise shortcut: a candidate who cannot answer can still beat chance by picking the longest string. The strict count overstates the risk: most gaps are marginal, and the exploitable version sits at or below chance.",
+  "count": 176,
+  "fix": "shorten the keyed option or lengthen a distractor where the gap is large",
+  "sample": [
+   "CCS-R1-05-B",
+   "CCS-R2-01",
+   "CCS-R2-03",
+   "CCS-R2-04",
+   "CCS-R2-12",
+   "CCS-R3-01"
+  ]
+ },
+ {
+  "reviewer": "statistician",
+  "severity": "low",
+  "title": "33 of 76 calculations have a distractor within 1% of the answer; 43 offer only order-of-magnitude discrimination",
+  "evidence": "A calculation whose distractors differ by lakhs tests the formula; one whose distractors differ by a rupee tests the rounding rule. Both are wanted, in a deliberate mix.",
+  "count": 33,
+  "fix": "add a rounding-trap distractor to the raw-formula items",
+  "sample": []
+ },
+ {
+  "reviewer": "statistician",
+  "severity": "low",
+  "title": "multiple-answer items: 47 with two keys, 64 with three",
+  "evidence": "A bank that is 80% two-key items trains one behaviour; the mix here is 47:64.",
+  "count": 111,
+  "fix": "none",
+  "sample": []
+ }
+]

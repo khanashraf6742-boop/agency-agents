@@ -528,3 +528,20 @@ def _load_errata() -> list[dict]:
 
 
 ERRATA = _load_errata()
+
+# Dates inside the rules that decide cases — distinct from the instrument dates
+# in SOURCES, and listed so that every date in the book is checkable.
+KEY_DATES = [
+    ("31.12.2003", "Last date for a Government servant to have been appointed for the 2021 Rules to apply",
+     "Rule 2, application and cut-off"),
+    ("01.04.2004", "Start of the National Pension System for Central Government recruits",
+     "Rule 2 read with the NPS notification"),
+    ("01.01.2005", "Cut-off used for counting past service in some absorbed-service cases",
+     "Rule 37, en-masse transfer"),
+    ("01.01.2024", "Effective date of the Rs. 25,00,000 retirement and death gratuity ceiling",
+     "Gratuity Ceiling O.M. dated 30.05.2024"),
+    ("01.01.2026", "Dearness relief at 60 per cent of basic pension",
+     "DoE O.M. dated 22.04.2026"),
+    ("01.07.2026", "Dearness relief at 63 per cent of basic pension — the rate used in this edition",
+     "DoE O.M. No. 1/2(i)/2026-E.II(B) dated 29.10.2026"),
+]

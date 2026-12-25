@@ -40,6 +40,7 @@ def sha256(path: str) -> str:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-gate", action="store_true")
+    ap.add_argument("--swarm", action="store_true", help="run the review swarm after the gate")
     args = ap.parse_args(argv)
 
     src = os.path.join(OUT, "pension-v9.items.json")
@@ -78,7 +79,11 @@ def main(argv: list[str] | None = None) -> int:
     gate = os.path.join(ROOT, "tools", "checks_v10.py")
     cmd = [sys.executable, gate, "--items", items_path, "--pdf", pdf_path]
     print("\n--- gate ---")
-    return subprocess.call(cmd)
+    rc = subprocess.call(cmd)
+    if args.swarm:
+        print("\n--- review swarm ---")
+        rc = subprocess.call([sys.executable, "-m", "v10.swarm", "--strict"]) or rc
+    return rc
 
 
 if __name__ == "__main__":

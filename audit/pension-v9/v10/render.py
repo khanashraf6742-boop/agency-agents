@@ -29,7 +29,7 @@ from . import content as C
 
 FONT_DIR = "/usr/share/fonts/truetype/dejavu"
 INK = colors.HexColor("#15202b")
-MUTED = colors.HexColor("#5b6b7c")
+MUTED = colors.HexColor("#41505e")
 ACCENT = colors.HexColor("#123a5e")
 RULE = colors.HexColor("#c9d4e0")
 BOX = colors.HexColor("#f2f5f9")
@@ -339,6 +339,10 @@ def how_to_use(st: dict) -> list:
          "Each option is answered in one line that names the option and the class of error it "
          "represents — timeline, authority, quantum, cross-rule. Wrong answers are diagnosed, "
          "not just dismissed."),
+        ("Items are banded Core and Advanced.",
+         "The corpus tags items Medium and Hard; the book prints them as Core and Advanced so "
+         "the scheme is visible rather than implied. Worked calculations, negative stems and "
+         "three-key multiple-answer items are Advanced; the rest are Core."),
         ("Round up, never down.",
          "Rule 44(9) and the second proviso to Rule 45(1) require rounding up to the next rupee. "
          "An option that differs by one rupee is a deliberate trap and is marked as an arithmetic "
@@ -370,7 +374,8 @@ def contents(st: dict, meta: dict, page_map: dict) -> list:
                              ("TOPPADDING", (0, 0), (-1, -1), 3),
                              ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
                              ("VALIGN", (0, 0), (-1, -1), "BOTTOM")]))
-    back = ["Formula sheet", "Rule index", "Abbreviations", "Erratum: what changed from v9",
+    back = ["Formula sheet", "Key dates", "Rule index", "Abbreviations",
+            "Erratum: what changed from v9",
             "Sources, with dates", "Changelog for this edition", "Answer grid"]
     brows = [[Paragraph(b, st["toc_ch"]),
               Paragraph(str(page_map.get(f"sec-{b}", "—")), st["toc_pg"])] for b in back]
@@ -415,10 +420,40 @@ def chapter_opener(st: dict, idx: int, numeral: str, name: str, a: int, b: int, 
     ]
 
 
+def split_prose(text: str, limit: int = 55) -> list[str]:
+    """Break a card into readable paragraphs of at most `limit` words."""
+    sentences = [x for x in re.split(r"(?<=\.)\s+", text.strip()) if x]
+    out, buf = [], ""
+    for sentence in sentences:
+        candidate = (buf + " " + sentence).strip()
+        if buf and len(candidate.split()) > limit:
+            out.append(buf)
+            buf = sentence
+        else:
+            buf = candidate
+    if buf:
+        out.append(buf)
+    # a single sentence longer than the limit is split on a comma
+    final = []
+    for part in out:
+        while len(part.split()) > limit:
+            words = part.split()
+            comma = [i for i, w in enumerate(words[:limit]) if w.endswith(",")]
+            cut = (comma[-1] + 1) if comma else limit
+            final.append(" ".join(words[:cut]))
+            part = " ".join(words[cut:])
+        final.append(part)
+    return final
+
+
 def rule_card(st: dict, rule: int, n_items: int) -> list:
     title, card = C.RULES[rule]
-    flows = [Paragraph(f"Rule {rule} — {title}", st["card_title"]),
-             Paragraph(card, st["card"])]
+    flows = [Paragraph(f"Rule {rule} — {title}", st["card_title"])]
+    blocks = split_prose(card)
+    for k, block in enumerate(blocks):
+        if k:
+            flows.append(Spacer(1, 2))
+        flows.append(Paragraph(block, st["card"]))
     if n_items:
         flows.append(Paragraph(f"{n_items} item{'s' if n_items != 1 else ''} below", st["tbl_s"]))
     return [Bookmark(f"rule-{rule}", f"Rule {rule}: {title}", 1, None),
@@ -428,11 +463,15 @@ def rule_card(st: dict, rule: int, n_items: int) -> list:
 def item_block(st: dict, rec: dict) -> list:
     head = Paragraph(
         f"<font name='SansBold' color='#123a5e'>Q.{rec['q']}</font> "
-        f"<font name='Sans' size='8.5' color='#5b6b7c'>{rec['form']} · "
+        f"<font name='Sans' size='8.5' color='#41505e'>{rec['form']} · "
         f"Rule {rec['rule']}{rec['sub']} · {rec['kind']}</font>", st["stem"])
     cue = boxed([Paragraph(f"<b>Cue.</b> {rec['cue']}", st["cue"])], bg=CUEBOX,
                 border=colors.HexColor("#ccdcec"), pad=5)
-    stem_text = re.sub(r"^Rule \d+(\(\d+\))?(\([a-z]\))?\s*[—–-]\s*", "", rec["stem"])
+    # drop the leading "Rule 44(2) —" only when what follows reads as a title,
+    # i.e. starts with a capital ("Service gratuity: ..."); a lowercase tail is
+    # part of the sentence and must stay
+    stem_text = re.sub(r"^Rule \d+(\(\d+\))?(\([a-z]\))?\s*[—–-]\s*(?=[A-Z])", "",
+                       rec["stem"])
     flows = [head, Paragraph(stem_text, st["stem"]), Spacer(1, 2), cue, Spacer(1, 3)]
     for i, o in enumerate(rec["options"]):
         flows.append(Paragraph(f"<b>({'abcd'[i]})</b> {o['text']}", st["opt"], bulletText=None))
@@ -453,7 +492,7 @@ def item_block(st: dict, rec: dict) -> list:
             expl.append(Paragraph(f"<b>({m.group(1)})</b>{m.group(2)}", st["expl"]))
         else:
             expl.append(Paragraph(line, st["expl"]))
-    flows += [Spacer(1, 2)] + expl + [Spacer(1, 7)]
+    flows += [Spacer(1, 2), KeepTogether(expl), Spacer(1, 7)]
     # keep the question and its options together, but let a long explanation
     # flow: wrapping the whole block in KeepTogether strands one item per page
     head_and_options = flows[:6 + len(rec["options"])]
@@ -481,6 +520,30 @@ def formula_sheet(st: dict) -> list:
             Paragraph("Rounding is not optional: Rule 44(9) and the second proviso to Rule 45(1) "
                       "require the next rupee upwards. A figure that is a rupee light is wrong, "
                       "not roughly right.", st["note"])]
+
+
+
+def key_dates(st: dict) -> list:
+    rows = [[Paragraph("<b>Date</b>", st["tbl_b"]), Paragraph("<b>What it decides</b>", st["tbl_b"]),
+             Paragraph("<b>Authority</b>", st["tbl_b"])]]
+    for when, what, auth in C.KEY_DATES:
+        rows.append([Paragraph(f"<b>{when}</b>", st["tbl"]), Paragraph(what, st["tbl"]),
+                     Paragraph(auth, st["tbl_s"])])
+    tbl = Table(rows, colWidths=[64, TEXT_W - 64 - 150, 150], repeatRows=1)
+    tbl.setStyle(TableStyle([("LINEBELOW", (0, 0), (-1, -1), 0.3, RULE),
+                             ("TOPPADDING", (0, 0), (-1, -1), 4),
+                             ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+                             ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                             ("BACKGROUND", (0, 0), (-1, 0), BOX)]))
+    return [PageBreak(), Bookmark("sec-Key dates", "Key dates", 0, None),
+            Paragraph("Key dates", st["h1"]),
+            Paragraph("The dates inside the rules that decide whether and how much — kept apart "
+                      "from the instrument dates in the sources table", st["h1_sub"]),
+            tbl, Spacer(1, 6),
+            Paragraph("Two different things are dated in this book. An instrument date (G.S.R. "
+                      "868(E), 20.12.2021) tells you which text applies; a cut-off date "
+                      "(31.12.2003) tells you who the text applies to. Confusing the two is the "
+                      "commonest way a pension answer goes wrong.", st["note"])]
 
 
 def rule_index(st: dict, page_map: dict, meta: dict) -> list:
@@ -534,7 +597,7 @@ def erratum(st: dict, meta: dict) -> list:
              Paragraph("<b>Correction carried into v10</b>", st["tbl_b"])]]
     for e in C.ERRATA:
         rows.append([Paragraph(f"<b>{e['id']}</b><br/>"
-                               f"<font name='Sans' size='8.5' color='#5b6b7c'>{e['priority']}</font>",
+                               f"<font name='Sans' size='8.5' color='#41505e'>{e['priority']}</font>",
                                st["tbl"]),
                      Paragraph(e["title"], st["tbl_s"]),
                      Paragraph(e["was"], st["tbl_s"]),
@@ -560,7 +623,11 @@ def erratum(st: dict, meta: dict) -> list:
 def sources(st: dict) -> list:
     rows = [[Paragraph("<b>Instrument</b>", st["tbl_b"]), Paragraph("<b>Reference</b>", st["tbl_b"]),
              Paragraph("<b>Date</b>", st["tbl_b"])]]
-    for name, ref, date in C.SOURCES:
+    def _stamp(entry):
+        m = re.search(r"(\d{1,2})\.(\d{1,2})\.(\d{4})", entry[1] + " " + entry[2])
+        return (m.group(3), int(m.group(2)), int(m.group(1))) if m else ("0000", 0, 0)
+
+    for name, ref, date in sorted(C.SOURCES, key=_stamp):
         rows.append([Paragraph(name, st["tbl"]), Paragraph(ref, st["tbl_s"]),
                      Paragraph(date, st["tbl"])])
     tbl = Table(rows, colWidths=[132, TEXT_W - 132 - 82, 82], repeatRows=1)
@@ -672,6 +739,7 @@ def build_story(meta: dict, st: dict, page_map: dict) -> list:
             for rec in items:
                 story += item_block(st, rec)
     story += formula_sheet(st)
+    story += key_dates(st)
     story += rule_index(st, page_map, meta)
     story += abbreviations(st)
     story += erratum(st, meta)
