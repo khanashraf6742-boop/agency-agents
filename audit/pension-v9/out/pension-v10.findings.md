@@ -2,13 +2,6 @@
 
 42 findings from 7 reviewers.
 
-## [CRITICAL] reality — 1 report figures contradict the file: [('pages', {181}, 188)]
-
-A report is a claim about a file; if the two disagree the report is the defect.
-
-**Action:** regenerate the report from the build
-
-
 ## [HIGH] accessibility — not tested: screen-reader traversal, tagged reading order, form/link semantics
 
 The file has no structure tree (see the colophon), so assistive technology reads it as one text stream. This is the honest boundary of the edition's accessibility claim: navigation and contrast are engineered, semantics are not.
@@ -301,6 +294,13 @@ Ending every sentence with the same citation is a rhythm the eye learns to skip;
 A gate that cannot fail is decoration. Each mutation corrupts one guarantee and the gate must exit non-zero. Survivors: none
 
 **Action:** add checks for the surviving mutations
+
+
+## [LOW] reality — build report claims check out against the artefact
+
+A report is a claim about a file; if the two disagree the report is the defect.
+
+**Action:** regenerate the report from the build
 
 
 ## [LOW] reality — a PDF/A claim may have leaked into the document

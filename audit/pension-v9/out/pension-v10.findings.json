@@ -1,14 +1,5 @@
 [
  {
-  "reviewer": "reality",
-  "severity": "critical",
-  "title": "1 report figures contradict the file: [('pages', {181}, 188)]",
-  "evidence": "A report is a claim about a file; if the two disagree the report is the defect.",
-  "count": 1,
-  "fix": "regenerate the report from the build",
-  "sample": []
- },
- {
   "reviewer": "accessibility",
   "severity": "high",
   "title": "not tested: screen-reader traversal, tagged reading order, form/link semantics",
@@ -380,6 +371,15 @@
   "evidence": "A gate that cannot fail is decoration. Each mutation corrupts one guarantee and the gate must exit non-zero. Survivors: none",
   "count": 0,
   "fix": "add checks for the surviving mutations",
+  "sample": []
+ },
+ {
+  "reviewer": "reality",
+  "severity": "low",
+  "title": "build report claims check out against the artefact",
+  "evidence": "A report is a claim about a file; if the two disagree the report is the defect.",
+  "count": 0,
+  "fix": "regenerate the report from the build",
   "sample": []
  },
  {
