@@ -319,6 +319,9 @@ def colophon(st: dict, meta: dict) -> list:
     ]
 
 
+_NUM_WORDS = {6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten"}
+
+
 def how_to_use(st: dict) -> list:
     paras = [
         ("The chapter order is statutory, not thematic.",
@@ -331,6 +334,11 @@ def how_to_use(st: dict) -> list:
         ("Every question opens with a cue.",
          "The cue is the single sentence you must be able to produce from memory. It is written "
          "from the key, not from the stem, so it tests the proposition rather than the story."),
+        ("For a cold test, cover two things.",
+         "The cue and the rule card are written from the rule, not from the question, so they "
+         "give the answer away if you read them first. Cover both and work from the stem alone; "
+         "the answer grid at the back gives letters only, so you cannot mark your own paper from "
+         "the same page you are sitting."),
         ("Calculations show the arithmetic.",
          "Worked items carry a four-step box: emoluments, periods, formula, caps and rounding. "
          "Change the dearness-relief rate and the box still holds, because the rate is a build "
@@ -350,7 +358,8 @@ def how_to_use(st: dict) -> list:
     ]
     flows = [Bookmark("sec-howto", "How to use this book", 0, None),
              Paragraph("How to use this book", st["h1"]),
-             Paragraph("Six conventions that make the rest of the book legible", st["h1_sub"])]
+             Paragraph(f"{_NUM_WORDS.get(len(paras), len(paras))} conventions that make the rest of "
+                       f"the book legible", st["h1_sub"])]
     for head, body in paras:
         flows.append(Paragraph(head, st["h3"]))
         flows.append(Paragraph(body, st["body"]))

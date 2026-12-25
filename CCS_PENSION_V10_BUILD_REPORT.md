@@ -2,8 +2,8 @@
 
 **Output:** `CCS_Pension_Rules_2021_v10_REBUILT.pdf` — 188 pages, A4, 647 KB
 **Source:** `audit/pension-v9/out/pension-v9.items.json` (490 items) + `CCS_PENSION_V9_ERRATA.md`
-**Gate:** `audit/pension-v9/tools/checks_v10.py` — **PASS, 82/82 checks green**
-**Review swarm:** seven reviewers from the repository's own roster — 42 findings, 9 fixed, 5 documented (`CCS_PENSION_V10_REVIEW_SWARM.md`)
+**Gate:** `audit/pension-v9/tools/checks_v10.py` — **PASS, 84/84 checks green**
+**Review swarm:** seven reviewers from the repository's own roster — 43 findings, 9 fixed, 5 documented (`CCS_PENSION_V10_REVIEW_SWARM.md`)
 **Build:** `python3 -m v10.build_v10` from `audit/pension-v9/`
 
 ---
@@ -28,7 +28,7 @@
 
 `tools/checks_v10.py` reads the rendered PDF *and* the rebuilt items, prints PASS/FAIL per check, and exits non-zero on any failure — so `build_v10.py` cannot produce a "gold" build that fails its own checks.
 
-82 checks in six groups:
+84 checks in six groups:
 
 - **`data.*`** — four distinct options per item, no fragments, one key per MCQ, two-to-three per MSQ, no single-key MSQ, MSQ stems state the count they key, balanced keys with no adjacent repeats, no template filler, cue uniqueness and non-truncation, one explanation per option, lettered in order and quoting the option it kills.
 - **`math.*`** — every worked item re-derived from the numbers printed in its own stem by independent code (not the generator), compared with the keyed option, failing on a rupee of drift and on any `.50` rounded down; distractors may not collide with the answer; no STEPS box without arithmetic and no STEPS box on a non-calculation.
@@ -39,6 +39,10 @@
   and negative-stem cues that state the rule rather than the false option.
 - **`pdf.dates.not_split`** — no date may wrap mid-year on the page (a real defect the swarm's
   visual pass found on the Key dates page, fixed by widening the date column).
+- **`copy.cold_test_disclosed`** and **`data.cues.leak_budget`** — the cue is written from the key,
+  so 402 of 487 cues restate the keyed option. That is a design choice (the cue is the sentence
+  to memorise) and the book now says so, tells the reader to cover the cue and the card for a cold
+  test, and the gate fails if the disclosure or the budget (420) is broken.
 - **`copy.*`** — the audit's specific defects must not reappear: no `DA 53%`, no `Rs. 20 lakh` ceiling, no office-memorandum file number printed as a date, no "Rules 86 & 87 Added", no undefined `SMP`, no service gratuity attributed to Rule 45. The erratum and changelog pages are excluded from this scan because quoting the old wording is their job.
 
 **The gate bites.** A mutation suite runs on every review: five injected faults (wrong answer,

@@ -655,6 +655,23 @@ def checks_swarm(items: list[dict], pages_text: str, doc) -> None:
     check("pdf.sources.chronological", seen == sorted(seen),
           f"{len(seen)} rows in the date column; order "
           f"{'holds' if seen == sorted(seen) else 'broken'}")
+    # the cue is a memory anchor written from the key: that is a design choice,
+    # so it must be disclosed in the book and must not grow silently
+    leak = 0
+    for r in items:
+        key = [o for o in r["options"] if isinstance(o, dict) and o.get("role") == "Correct"]
+        if not key:
+            continue
+        cw = set(re.sub(r"[^a-z0-9]+", " ", r["cue"].lower()).split())
+        w = re.sub(r"[^a-z0-9]+", " ", key[0]["text"].lower()).split()
+        if w and sum(1 for x in w if x in cw) / len(w) > 0.85:
+            leak += 1
+    check("copy.cold_test_disclosed",
+          "cold test, cover two things" in pages_text.lower()
+          or "cover both and work from the stem" in pages_text.lower(),
+          "How to use this book tells the reader to cover the cue and the card for a cold test")
+    check("data.cues.leak_budget", leak <= 420, f"{leak} cues restate the keyed option (budget 420)")
+
 
 
 def doc_text_pages(doc):

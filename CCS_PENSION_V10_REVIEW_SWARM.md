@@ -1,8 +1,8 @@
 # v10 review swarm — seven reviewers over one edition
 
 **Artefact under review:** `CCS_Pension_Rules_2021_v10_REBUILT.pdf` — 188 pages, 487 items
-**Gate at close:** `tools/checks_v10.py` — **PASS, 82/82**
-**Swarm at close:** 42 findings — 0 critical (after fixes), 2 high (both deliberate), 4 medium, 36 low
+**Gate at close:** `tools/checks_v10.py` — **PASS, 84/84**
+**Swarm at close:** 43 findings — 0 critical, 4 high (three deliberate and disclosed), 4 medium, 35 low
 
 ```
 cd audit/pension-v9
@@ -69,6 +69,12 @@ never asked:
 
 ## What the swarm says that I have not fixed, and why
 
+- **402 of 487 cues restate the keyed option** (statistician, high). The cue is written from the
+  rule, as a line to memorise; read it before the item and it answers the item. Rewriting 402 cues
+  as triggers would not hide the answer either, because each group prints its rule card first.
+  The book now states the problem and the workaround — cover the cue and the card, work from the
+  stem, mark from the answer grid, which gives letters only — and the gate holds the disclosure
+  and a leak budget of 420.
 - **Screen-reader traversal is untested and untaggable here** (accessibility, high). The file has
   no structure tree, so assistive technology reads one text stream. Navigation, contrast, language
   and type size are engineered; semantics are not. This is the same boundary the colophon states.
@@ -89,13 +95,13 @@ never asked:
 
 ## The gate grew to meet the swarm
 
-82 checks now, up from 71. The ten new ones lock in this round so that a future build cannot
+84 checks now, up from 71. The ten new ones lock in this round so that a future build cannot
 silently regress:
 
 `data.anchors.computation_matches_rule` · `data.explanations.tail_variety` ·
 `data.stems.starts_capitalised` · `data.stems.punctuation_clean` ·
 `data.cues.negative_stem_cue` · `data.dates.registered` · `pdf.typography.curly_quotes` ·
-`pdf.typography.indian_grouping` · `pdf.contrast.aa` · `pdf.sources.chronological` · `pdf.dates.not_split`
+`pdf.typography.indian_grouping` · `pdf.contrast.aa` · `pdf.sources.chronological` · `pdf.dates.not_split` · `copy.cold_test_disclosed` · `data.cues.leak_budget`
 
 The Reality Checker's mutation suite is the standing proof that the gate is not decoration: five
 injected faults — a wrong answer, a truncated cue, a dropped key, a duplicated option, a stale DA

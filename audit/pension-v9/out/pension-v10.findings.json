@@ -25,6 +25,15 @@
   ]
  },
  {
+  "reviewer": "statistician",
+  "severity": "high",
+  "title": "402 of 487 cues restate the keyed option",
+  "evidence": "for those items the cue contains the keyed statement word for word, so a reader who reads the cue can score without knowing the rule",
+  "count": 402,
+  "fix": "either rewrite the cues as triggers rather than answers, or print the rule card and cue after the item and tell the reader to cover them — the latter is what this edition does, and How to use this book says so",
+  "sample": "Q.1; Q.2; Q.3; Q.4; Q.5; Q.6"
+ },
+ {
   "reviewer": "reality",
   "severity": "medium",
   "title": "gate result is produced by the same run that builds the PDF, not quoted from a log",

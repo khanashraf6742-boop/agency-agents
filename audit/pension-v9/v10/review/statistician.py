@@ -161,4 +161,34 @@ def review(ctx: Context) -> list[Finding]:
         "The same correct answer repeated is a coverage gap disguised as volume.",
         count=len(dup), fix="retire or re-scope the repeats",
         sample=[f"{c}× {t[:60]}" for t, c in dup[:6]]))
+    # cue vs key: the cue is a memory anchor, but it must be disclosed as one
+    leak = _cue_leak(ctx)
+    out.append(Finding(
+        reviewer=NAME,
+        severity="high" if len(leak) > len(items) * 0.5 else "medium",
+        title=f"{len(leak)} of {len(items)} cues restate the keyed option",
+        evidence="for those items the cue contains the keyed statement word for word, so a "
+                 "reader who reads the cue can score without knowing the rule",
+        count=len(leak),
+        fix="either rewrite the cues as triggers rather than answers, or print the rule card "
+            "and cue after the item and tell the reader to cover them — the latter is what this "
+            "edition does, and How to use this book says so",
+        sample="; ".join(f"Q.{r['q']}" for r in leak[:6]),
+    ))
     return out
+
+def _cue_leak(ctx: Context) -> list:
+    """A cue that restates the keyed option answers the question for the reader."""
+    def norm(s: str) -> list[str]:
+        return re.sub(r"[^a-z0-9]+", " ", s.lower()).split()
+
+    hits = []
+    for r in ctx.items:
+        key = [o for o in r["options"] if isinstance(o, dict) and o.get("role") == "Correct"]
+        if not key:
+            continue
+        cw = set(norm(r["cue"]))
+        w = norm(key[0]["text"])
+        if w and sum(1 for x in w if x in cw) / len(w) > 0.85:
+            hits.append(r)
+    return hits

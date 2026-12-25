@@ -1,6 +1,6 @@
 # v10 review swarm — findings
 
-42 findings from 7 reviewers.
+43 findings from 7 reviewers.
 
 ## [HIGH] accessibility — not tested: screen-reader traversal, tagged reading order, form/link semantics
 
@@ -21,6 +21,21 @@ Repeating an option inside one rule lets a candidate learn the option set instea
 - `5× Rule 5(2): Treated as the last working day of service`
 - `4× Rule 6(2): No separate civil pension on re-employment (excep`
 - `5× Rule 7(2) Proviso: Opportunity of being heard + reasons in w`
+
+## [HIGH] statistician — 402 of 487 cues restate the keyed option
+
+for those items the cue contains the keyed statement word for word, so a reader who reads the cue can score without knowing the rule
+
+**Action:** either rewrite the cues as triggers rather than answers, or print the rule card and cue after the item and tell the reader to cover them — the latter is what this edition does, and How to use this book says so
+
+- `Q`
+- `.`
+- `1`
+- `;`
+- ` `
+- `Q`
+- `.`
+- `2`
 
 ## [MEDIUM] reality — gate result is produced by the same run that builds the PDF, not quoted from a log
 

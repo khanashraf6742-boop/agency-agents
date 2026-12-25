@@ -36,6 +36,9 @@ ACCEPTED = {
         "no structure-tree writer or validator in this environment; the colophon says so",
     "option strings appear four or more times inside the same rule":
         "the corpus's statement bank per rule is small; new statements would be invented law",
+    "cues restate the keyed option":
+        "the cue is the sentence to memorise, written from the rule; How to use this book tells "
+        "the reader to cover it and the card for a cold test, and the answer grid gives letters only",
 }
 
 
